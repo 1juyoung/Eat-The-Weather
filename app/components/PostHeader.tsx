@@ -82,7 +82,12 @@ export default function PostHeader() {
 
       <div className="flex justify-between pb-4">
         <div className="flex items-center justify-start gap-2">
-          <Checkbox id="filter" className='cursor-pointer' onCheckedChange={handleSensitiveToggle} />
+          <Checkbox
+            id="filter"
+            className="cursor-pointer"
+            checked={searchParams.get('only_sensitive_match') === 'true'}
+            onCheckedChange={(checked) => handleSensitiveToggle(checked === true)}
+          />
           <label
             htmlFor="filter"
             className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"

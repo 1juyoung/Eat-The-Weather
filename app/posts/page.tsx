@@ -33,6 +33,10 @@ export default function PostPage() {
     searchParams.get('has_outfit_tag') === 'true' ? true : undefined;
   const has_weather_tag =
     searchParams.get('has_weather_tag') === 'true' ? true : undefined;
+  // 내 날씨 민감도만 보기 (PostHeader 체크박스가 URL에 저장)
+  const only_sensitive_match =
+    searchParams.get('only_sensitive_match') === 'true';
+  const my_temperature_sensitivity = user.temperature_sensitivity;
 
   const loadMoreRef = useRef<HTMLDivElement>(null);
 
@@ -51,6 +55,8 @@ export default function PostPage() {
       order_by,
       has_outfit_tag,
       has_weather_tag,
+      only_sensitive_match,
+      my_temperature_sensitivity,
     ],
     initialPageParam: undefined,
 
@@ -64,6 +70,13 @@ export default function PostPage() {
         params.set('has_outfit_tag', String(has_outfit_tag));
       if (has_weather_tag !== undefined)
         params.set('has_weather_tag', String(has_weather_tag));
+      if (only_sensitive_match) {
+        params.set('only_sensitive_match', 'true');
+        params.set(
+          'my_temperature_sensitivity',
+          String(my_temperature_sensitivity)
+        );
+      }
       if (pageParam) params.set('cursor', pageParam as string);
 
       const res = await api.get<{ posts: PostView[]; nextCursor?: string }>(
@@ -88,6 +101,8 @@ export default function PostPage() {
           order_by,
           has_outfit_tag,
           has_weather_tag,
+          only_sensitive_match,
+          my_temperature_sensitivity,
         ],
       });
       setQueryTriggerFalse();
