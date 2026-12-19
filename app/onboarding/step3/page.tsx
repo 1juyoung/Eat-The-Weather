@@ -17,7 +17,7 @@ function OnboardingStep3() {
   };
 
   const handleNext = () => {
-    if (selectedFeeling) setOnboardingInfo({ selectedFeeling });
+    if (selectedFeeling !== null) setOnboardingInfo({ selectedFeeling });
     router.push('/onboarding/step4');
   };
 
