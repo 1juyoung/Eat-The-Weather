@@ -3,9 +3,9 @@ import { getCoordsUsecase } from '@/application/usecases/region/GetCoordsUsecase
 import { SbRegionRepository } from '@/infra/repositories/supabase/SbRegionRepository';
 
 type Params = {
-  params: {
+  params: Promise<{
     name: string;
-  };
+  }>;
 };
 
 export async function GET(req: NextRequest, { params }: Params) {

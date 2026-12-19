@@ -3,9 +3,9 @@ import { SbUserRepository } from '@/infra/repositories/supabase/SbUserRepository
 import { NextRequest, NextResponse } from 'next/server';
 
 type Params = {
-  params: {
+  params: Promise<{
     email: string;
-  };
+  }>;
 };
 
 export async function GET(req: NextRequest, { params }: Params) {

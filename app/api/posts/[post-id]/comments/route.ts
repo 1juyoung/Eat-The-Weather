@@ -3,9 +3,9 @@ import { SbCommentRepository } from '@/infra/repositories/supabase/SbCommentRepo
 import { GetCommentUsecase } from '@/application/usecases/comment/GetCommentUsecase';
 
 interface RequestParams {
-  params: {
+  params: Promise<{
     "post-id": string;
-  };
+  }>;
 }
 
 export async function GET(

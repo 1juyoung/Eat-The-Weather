@@ -4,9 +4,9 @@ import { DeleteCommentUsecase } from '@/application/usecases/comment/DeleteComme
 import { GetCommentUsecase } from '@/application/usecases/comment/GetCommentUsecase';
 
 interface RequestParams {
-  params: {
+  params: Promise<{
     comment_id: string;
-  };
+  }>;
 }
 
 export async function DELETE(

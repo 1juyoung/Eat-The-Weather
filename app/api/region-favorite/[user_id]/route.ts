@@ -3,9 +3,9 @@ import { GetByUserIdRegionUsecase } from '@/application/usecases/regionFavorite/
 import { SbRegionFavoriteRepository } from '@/infra/repositories/supabase/SbRegionFavoriteRepository';
 
 type Params = {
-  params: {
+  params: Promise<{
     user_id: string;
-  };
+  }>;
 };
 
 export async function GET(_: NextRequest, { params }: Params) {

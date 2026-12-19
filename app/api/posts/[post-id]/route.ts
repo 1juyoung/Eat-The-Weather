@@ -39,7 +39,7 @@ export async function GET(
 
 export async function DELETE(
   req: NextRequest,
-  { params }: { params: { 'post-id': string } }
+  { params }: { params: Promise<{ 'post-id': string }> }
 ) {
   try {
     const { 'post-id': post_id } = await params;
