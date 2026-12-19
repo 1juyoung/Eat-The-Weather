@@ -62,7 +62,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex flex-col h-screen w-full">
+    <div className="flex flex-col min-h-screen w-full pb-[calc(5rem+env(safe-area-inset-bottom))]">
       <div className="px-4 py-6">
         <h1 className="text-lg font-bold">로그인</h1>
       </div>
