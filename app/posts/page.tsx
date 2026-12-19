@@ -1,4 +1,5 @@
 'use client';
+import { Suspense } from 'react';
 
 import PostHeader from '../components/PostHeader';
 import PostItem from '../components/PostItem';
@@ -12,7 +13,7 @@ import Link from 'next/link';
 import { useUserStore } from '@/store/userStore';
 import { useQueryTriggerStore } from '@/store/queryTriggerStore';
 
-export default function PostPage() {
+function PostPageContent() {
   const isAuthenticated = useUserStore((state) => state.user.isAuthenticated);
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -179,5 +180,14 @@ export default function PostPage() {
         <Plus className="w-6 h-6" />
       </button>
     </div>
+  );
+}
+
+// useSearchParams를 쓰는 페이지는 Suspense로 감싸야 빌드(정적 생성)가 가능함
+export default function PostPage() {
+  return (
+    <Suspense fallback={null}>
+      <PostPageContent />
+    </Suspense>
   );
 }

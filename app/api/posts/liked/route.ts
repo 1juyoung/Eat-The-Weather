@@ -4,7 +4,7 @@ import { SbPostRepository } from '@/infra/repositories/supabase/SbPostRepository
 import { GetLikedPostsUsecase } from '@/application/usecases/post/GetLikedPostsUsecase';
 import { GetLikedPostsRequestDto } from '@/application/usecases/post/dto/GetLikedPostsDto';
 
-export async function GET(req: NextRequest, userId: string) {
+export async function GET(req: NextRequest) {
   try {
     // 쿼리스트링 또는 헤더에서 user_id 가져오기
     const user_id = req.headers.get('x-user-id') ?? '';

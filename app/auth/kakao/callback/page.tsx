@@ -1,4 +1,5 @@
 'use client';
+import { Suspense } from 'react';
 
 import { api } from '@/lib/axios';
 import { useUserStore } from '@/store/userStore';
@@ -13,7 +14,7 @@ interface KakaoLoginRes {
   refreshToken: string;
 }
 
-export default function KakaoCallbackPage() {
+function KakaoCallbackPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const code = searchParams.get('code');
@@ -72,5 +73,14 @@ export default function KakaoCallbackPage() {
     style={{ height: 'calc(100vh - 64px)' }}>
       <LoadingBar />
     </div>
+  );
+}
+
+// useSearchParams를 쓰는 페이지는 Suspense로 감싸야 빌드(정적 생성)가 가능함
+export default function KakaoCallbackPage() {
+  return (
+    <Suspense fallback={null}>
+      <KakaoCallbackPageContent />
+    </Suspense>
   );
 }
