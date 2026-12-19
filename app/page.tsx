@@ -20,7 +20,7 @@ export default function HomePage() {
 
   const { selectedWeatherRegion } = useUserStore();
   const { lat, lon } = selectedWeatherRegion ?? {};
-  const { data: weather, isLoading, refetch: refetchCurrentWeather } = useCurrentWeather(lat, lon);
+  const { data: weather, isLoading, refetch: refetchCurrentWeather } = useCurrentWeather(lat, lon, regionName);
   const [refreshTime, setRefreshTime] = React.useState<string>('');
   const [isSpinning, setIsSpinning] = React.useState(false); // 🌀 추가
 

@@ -15,7 +15,11 @@ function OnboardingStep1() {
   const [selectedRegion, setSelectedRegion] = useState<Region | undefined>(
     undefined
   );
-  const { data } = useCurrentWeather(selectedRegion?.lat, selectedRegion?.lon);
+  const { data } = useCurrentWeather(
+    selectedRegion?.lat,
+    selectedRegion?.lon,
+    selectedRegion?.name
+  );
   const temperature = data && Math.round(data.main.temp);
 
   const handlePrevious = () => {
